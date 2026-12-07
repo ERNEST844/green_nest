@@ -16,9 +16,10 @@ from io import BytesIO
 from django.contrib.auth import get_user_model
 from django.core.files.base import ContentFile
 from django.core.management import call_command
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
+from decouple import config
 
 from catalog.models import BulkQuoteRequest, Category, Product, ProductImage, Variant
 from delivery.models import DeliveryZone, PickupPoint
@@ -29,7 +30,7 @@ from payments.models import PaymentRecord
 from reviews.models import Review
 from sellers.models import SellerProfile, SupportTicket
 
-DEMO_PASSWORD = 'Demo@12345'
+DEMO_PASSWORD = config('DEMO_PASSWORD', default='')
 
 SELLERS = [
     {
@@ -209,6 +210,9 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        if len(DEMO_PASSWORD) < 16:
+            raise CommandError('Set a unique DEMO_PASSWORD of at least 16 characters in the environment before seeding demo data.')
+
         User = get_user_model()
         call_command('seed_data', verbosity=0)
         today = timezone.localdate()

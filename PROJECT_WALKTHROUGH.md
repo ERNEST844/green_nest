@@ -155,7 +155,7 @@ COD uses a separate confirmation service to deduct/reserve stock when the COD or
 
 ## 9. Run a supervisor demo
 
-Prepare data first: run `python manage.py migrate`, then `python manage.py seed_demo` (it also runs `seed_data`). That creates a demo admin, two verified sellers, twelve approved products with variants and stock, care guides, a planting calendar, pickup points, three sample orders (one delivered with reviews, one cash-on-delivery in progress, one unpaid), a bulk quote request and a support ticket. The command prints the demo logins (`demo_admin`, `greenleaf_seller`, `mukono_seeds`, `demo_buyer`, `demo_buyer2`, all with the same demo password). Its product photos are placeholders: replace them with real photos from the seller's *Edit product* page.
+Prepare data first: run `python manage.py migrate`, set a unique `DEMO_PASSWORD` of at least 16 characters in the ignored `.env` file, then run `python manage.py seed_demo` (it also runs `seed_data`). That creates a demo admin, two verified sellers, twelve approved products with variants and stock, care guides, a planting calendar, pickup points, three sample orders (one delivered with reviews, one cash-on-delivery in progress, one unpaid), a bulk quote request and a support ticket. The command prints the demo logins (`demo_admin`, `greenleaf_seller`, `mukono_seeds`, `demo_buyer`, `demo_buyer2`) and the configured password. Never commit or reuse that password; share it privately. Its product photos are placeholders: replace them with real photos from the seller's *Edit product* page.
 
 Suggested presentation sequence:
 

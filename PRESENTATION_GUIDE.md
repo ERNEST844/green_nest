@@ -14,6 +14,7 @@ python smoke_check.py
 python manage.py runserver
 ```
 
+- Set a unique `DEMO_PASSWORD` of at least 16 characters in `.env` before running `seed_demo`. The command requires it and prints the demo credentials after seeding; never commit the password or reuse it elsewhere.
 - [ ] `migrate` finishes with no errors (it adds the new order-number column and numbers any old orders).
 - [ ] `test` reports **OK** (35 tests expected) and `smoke_check.py` shows no server errors and no broken links.
 - [ ] Log in as each demo user and click through once (logins are printed by `seed_demo`).
@@ -35,7 +36,7 @@ python manage.py runserver
 | Buyer | `demo_buyer` | Order history, order numbers, the delivered order with a review |
 | Buyer | `demo_buyer2` | A fresh buyer: use this one for the live checkout |
 
-All use the demo password printed by the command. Change or delete these accounts before putting the site anywhere public.
+All use the password configured as `DEMO_PASSWORD` and printed by the command. Use a unique value for each deployment, share it privately, and change or delete these accounts before putting the site anywhere public.
 
 ## 3. Suggested 10 to 12 minute flow
 
