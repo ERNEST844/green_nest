@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Support & Disputes — Green Nest{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 760px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-0">Support & Disputes</h2>
+      <small class="text-muted">Contact Green Nest for order issues, disputes, or account support.</small>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Submit Ticket</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

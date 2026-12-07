@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Payment Processing — Green Nest{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+  <div class="col-md-6 text-center">
+    <div class="card shadow-sm border-0 p-4">
+      <div class="card-body">
+        <div class="spinner-border text-success my-3" style="width: 3.5rem; height: 3.5rem;" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <h3 class="fw-bold">Awaiting Payment Approval</h3>
+        <p class="text-muted">
+          Please check your phone for the USSD approval prompt and enter your mobile money PIN.
+        </p>
+
+        {% if order %}
+        <div class="alert alert-light border text-start my-3">
+          <p class="mb-1"><strong>Order number:</strong> {{ order.order_number }}</p>
+          <p class="mb-1"><strong>Amount:</strong> UGX {{ order.total|floatformat:0 }}</p>
+          {% if payment.phone_number %}
+          <p class="mb-0"><strong>Phone Prompt Sent To:</strong> {{ payment.phone_number }}</p>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <p class="small text-muted">This page will automatically refresh or you can check status below.</p>
+        <div class="d-flex justify-content-center gap-2">
+          <a href="?order_id={{ order.id }}" class="btn btn-outline-success">
+            <i class="bi bi-arrow-clockwise"></i> Refresh Status
+          </a>
+          <a href="{% url 'orders:order-detail' pk=order.id %}" class="btn btn-secondary">
+            View Order
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

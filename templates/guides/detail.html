@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}{{ guide.title }} — Green Nest Guides{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">Home</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'guides:list' %}">Guides</a></li>
+    <li class="breadcrumb-item active">{{ guide.title }}</li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4">
+        <span class="badge bg-success mb-2">{{ guide.category.name|default:"General Care" }}</span>
+        <h1 class="fw-bold mb-3">{{ guide.title }}</h1>
+
+        <!-- Quick Facts Banner -->
+        <div class="row g-3 p-3 bg-light rounded mb-4">
+          {% if guide.light_needs %}
+          <div class="col-md-4">
+            <small class="text-muted d-block"><i class="bi bi-sun text-warning"></i> Sunlight</small>
+            <strong>{{ guide.light_needs }}</strong>
+          </div>
+          {% endif %}
+          {% if guide.water_frequency %}
+          <div class="col-md-4">
+            <small class="text-muted d-block"><i class="bi bi-droplet-fill text-primary"></i> Watering</small>
+            <strong>{{ guide.water_frequency }}</strong>
+          </div>
+          {% endif %}
+          {% if guide.soil_type %}
+          <div class="col-md-4">
+            <small class="text-muted d-block"><i class="bi bi-layers text-secondary"></i> Soil Preference</small>
+            <strong>{{ guide.soil_type }}</strong>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if guide.growth_notes %}
+        <div class="alert alert-info mb-4">
+          <h6 class="fw-bold"><i class="bi bi-info-circle"></i> Growth &amp; Pruning Tips</h6>
+          <p class="mb-0 small">{{ guide.growth_notes }}</p>
+        </div>
+        {% endif %}
+
+        <div class="guide-content fs-5 leading-relaxed">
+          {{ guide.body|linebreaks }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-header bg-success text-white fw-bold">
+        🌿 More Care Guides
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for r in related_guides %}
+          <li class="list-group-item">
+            <a href="{% url 'guides:detail' pk=r.pk %}" class="text-decoration-none text-dark fw-semibold">
+              {{ r.title }}
+            </a>
+            <small class="text-muted d-block">{{ r.category.name }}</small>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="card-footer bg-white border-0">
+        <a href="{% url 'guides:calendar' %}" class="btn btn-outline-success btn-sm w-100">
+          <i class="bi bi-calendar3"></i> Uganda Planting Calendar
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

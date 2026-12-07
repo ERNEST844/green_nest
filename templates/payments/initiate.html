@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Payment — Green Nest{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-header bg-success text-white fw-semibold fs-5">
+        <i class="bi bi-phone"></i> Complete Payment
+      </div>
+      <div class="card-body p-4">
+        <div class="alert alert-light border mb-4">
+          <div class="d-flex justify-content-between">
+            <span class="text-muted">Order {{ order.order_number }}</span>
+            <strong class="text-success fs-5">UGX {{ order.total|floatformat:0 }}</strong>
+          </div>
+        </div>
+
+        <form method="post" id="paymentForm">
+          {% csrf_token %}
+          <input type="hidden" name="order_id" value="{{ order.pk }}">
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Select Payment Method</label>
+            {% for choice in form.method %}
+            <div class="form-check border rounded p-3 mb-2 payment-option">
+              {{ choice.tag }}
+              <label class="form-check-label w-100 ms-2" for="{{ choice.id_for_label }}">
+                {% if choice.data.value == 'mtn_momo' %}
+                <img src="{% static 'images/payment/mtn_momo.svg' %}" alt="MTN" class="payment-brand-logo" width="52" height="32" style="width: 52px; height: 32px; object-fit: contain; flex-shrink: 0;">
+                <strong>MTN MoMo Uganda</strong>
+                {% elif choice.data.value == 'airtel_money' %}
+                <img src="{% static 'images/payment/airtel_money.svg' %}" alt="Airtel" class="payment-brand-logo" width="52" height="32" style="width: 52px; height: 32px; object-fit: contain; flex-shrink: 0;">
+                <strong>Airtel Money Uganda</strong>
+                {% else %}
+                <i class="bi bi-cash-stack fs-5 me-2 text-success"></i>
+                <strong>Cash on Delivery</strong>
+                {% endif %}
+              </label>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div id="phoneField" class="mb-4">
+            <label class="form-label fw-semibold">Mobile Money Number</label>
+            {{ form.phone_number }}
+            {% if form.phone_number.errors %}<div class="text-danger small">{{ form.phone_number.errors }}</div>{% endif %}
+            <small class="text-muted">Enter the number registered to your MoMo/Airtel account.</small>
+          </div>
+
+          <button type="submit" class="btn btn-success btn-lg w-100">
+            <i class="bi bi-send-check"></i> Pay Now — UGX {{ order.total|floatformat:0 }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Keep the default choice consistent and prevent a blank radio state on first render.
+function ensureDefaultMethod() {
+  const radios = document.querySelectorAll('input[name="method"]');
+  const checked = document.querySelector('input[name="method"]:checked');
+
+  if (!checked && radios.length) {
+    radios[0].checked = true;
+  }
+}
+
+function togglePhoneField() {
+  const selected = document.querySelector('input[name="method"]:checked');
+  const phoneField = document.getElementById('phoneField');
+  if (selected && selected.value === 'cash_on_delivery') {
+    phoneField.style.display = 'none';
+  } else {
+    phoneField.style.display = 'block';
+  }
+}
+
+ensureDefaultMethod();
+document.querySelectorAll('input[name="method"]').forEach(function(r) {
+  r.addEventListener('change', togglePhoneField);
+});
+togglePhoneField();
+</script>
+{% endblock %}

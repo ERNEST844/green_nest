@@ -1,0 +1,18 @@
+{% if notifications %}
+  <div class="list-group list-group-flush">
+    {% for notification in notifications %}
+      <div class="list-group-item px-0 py-3">
+        <div class="d-flex justify-content-between gap-3">
+          <div>
+            <div class="fw-semibold">{{ notification.title }}</div>
+            <div class="small text-muted mt-1">{{ notification.message }}</div>
+            <div class="small text-muted">{{ notification.created_at|timesince }} ago</div>
+          </div>
+          <span class="badge {% if notification.kind == 'order' %}bg-success{% else %}bg-light text-dark{% endif %} align-self-start">{{ notification.get_kind_display }}</span>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted mb-0">No recent alerts.</p>
+{% endif %}

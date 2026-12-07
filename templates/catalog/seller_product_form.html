@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Product — Green Nest{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 fw-bold">{{ action }} Product</h2>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <div class="row g-4">
+    <!-- Left column: main details -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header fw-semibold bg-white">Basic Information</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Product Name *</label>
+            {{ form.name }}
+            {% if form.name.errors %}<div class="text-danger small">{{ form.name.errors }}</div>{% endif %}
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Category *</label>
+              {{ form.category }}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">Use Type</label>
+              {{ form.use_type }}
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Description *</label>
+            {{ form.description }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Variants -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header fw-semibold bg-white">
+          Variants &amp; Pricing <small class="text-muted">(sizes, prices, stock)</small>
+          {% if product %}<small class="d-block text-muted">Changing a price sends this product for admin approval again.</small>{% endif %}
+        </div>
+        <div class="card-body">
+          {{ formset.management_form }}
+          {% for vform in formset %}
+          <div class="row g-2 align-items-end border rounded p-2 mb-3 variant-row">
+            {% if formset.can_delete %}
+            <div class="col-auto">
+              <label class="form-check-label text-danger small">Delete</label><br>
+              {{ vform.DELETE }}
+            </div>
+            {% endif %}
+            {% for field in vform.visible_fields %}
+            {% if field.name != 'DELETE' %}
+            <div class="col-md">
+              <label class="form-label small fw-semibold">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+            </div>
+            {% endif %}
+            {% endfor %}
+            {% for hidden in vform.hidden_fields %}{{ hidden }}{% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Images -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header fw-semibold bg-white">Product Images</div>
+        <div class="card-body">
+          {% if product %}
+          <div class="d-flex gap-2 flex-wrap mb-3">
+            {% for img in product.images.all %}
+            <div class="border rounded p-2" style="width:190px;">
+              <div class="position-relative mb-2">
+              <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}" style="width:100%;height:100px;object-fit:cover;border-radius:6px;">
+              {% if img.is_primary %}<span class="badge bg-success position-absolute top-0 start-0">Main</span>{% endif %}
+              </div>
+              <label class="form-label small mb-1" for="replace-image-{{ img.pk }}">Replace image</label>
+              <input id="replace-image-{{ img.pk }}" type="file" name="replace_image_{{ img.pk }}" accept="image/*" class="form-control form-control-sm mb-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="delete_image_{{ img.pk }}" id="delete-image-{{ img.pk }}">
+                <label class="form-check-label small" for="delete-image-{{ img.pk }}">Remove image</label>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+          <label class="form-label fw-semibold">{% if product %}Add Images{% else %}Upload Images{% endif %} (up to 6 total)</label>
+          <input type="file" name="images" multiple accept="image/*" class="form-control">
+          <small class="text-muted">{% if product %}Replacing, removing, or adding images sends the product for admin approval again.{% else %}The first image will be the primary / cover photo.{% endif %}</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column: plant-specific -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header fw-semibold bg-white">Status &amp; Visibility</div>
+        <div class="card-body">
+          <div class="mb-3">{{ form.status }}</div>
+          <div class="form-check mb-2">{{ form.featured }} <label class="form-check-label">Featured product</label></div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-header fw-semibold bg-white">Plant Details</div>
+        <div class="card-body">
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label small">Age (months)</label>{{ form.plant_age_months }}
+            </div>
+            <div class="col-6">
+              <label class="form-label small">Height (cm)</label>{{ form.plant_height_cm }}
+            </div>
+          </div>
+          <div class="form-check mt-2">{{ form.is_grafted }} <label class="form-check-label">Grafted plant</label></div>
+          <div class="form-check mt-1">{{ form.is_perishable }} <label class="form-check-label">Perishable goods</label></div>
+          <div class="mt-2">
+            <label class="form-label small">Ships within (days)</label>{{ form.ships_within_days }}
+          </div>
+          <div class="form-check mt-2">{{ form.is_bulk_available }} <label class="form-check-label">Bulk orders available</label></div>
+          <div class="mt-2">
+            <label class="form-label small">Min. Bulk Qty</label>{{ form.min_bulk_qty }}
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-header fw-semibold bg-white">Seed Details (if applicable)</div>
+        <div class="card-body">
+          <div class="mb-2">
+            <label class="form-label small">Germination Rate (%)</label>{{ form.germination_rate }}
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Packing Date</label>{{ form.packing_date }}
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Expiry Date</label>{{ form.expiry_date }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex gap-3 mb-5">
+    <button type="submit" class="btn btn-success btn-lg">
+      <i class="bi bi-check-circle"></i> {{ action }} Product
+    </button>
+    <a href="{% url 'catalog:my-products' %}" class="btn btn-outline-secondary btn-lg">Cancel</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,31 @@
+<a href="{% url 'catalog:product-detail' slug=product.slug %}" class="text-decoration-none text-dark">
+  <div class="card h-100 product-card">
+    {% with img=product.get_primary_image %}
+    {% if img %}
+    <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}"
+         class="card-img-top" style="height:200px;object-fit:cover;">
+    {% else %}
+    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height:200px;">
+      <i class="bi bi-image text-muted" style="font-size:2.5rem;"></i>
+    </div>
+    {% endif %}
+    {% endwith %}
+    <div class="card-body p-3">
+      <small class="text-muted">{{ product.category.name }}</small>
+      <h6 class="card-title mb-1 fw-semibold">{{ product.name }}</h6>
+      <p class="text-accent fw-bold mb-1">
+        UGX {{ product.base_price|floatformat:0 }}
+      </p>
+      <small class="text-muted">
+        <i class="bi bi-shop"></i> {{ product.seller.shop_name }}
+        &nbsp;·&nbsp;
+        <i class="bi bi-geo-alt"></i> {{ product.seller.district }}
+      </small>
+    </div>
+    <div class="card-footer bg-transparent border-top-0 pb-3 px-3">
+      <span class="btn btn-success btn-sm w-100">
+        <i class="bi bi-eye"></i> View &amp; choose options
+      </span>
+    </div>
+  </div>
+</a>

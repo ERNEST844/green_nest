@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Support Tickets — Green Nest Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Support & Dispute Tickets</h2>
+    <p class="text-muted mb-0">Assign follow-up by moving open tickets through resolution.</p>
+  </div>
+  <a href="{% url 'sellers:admin-dashboard' %}" class="btn btn-outline-secondary">Admin Dashboard</a>
+</div>
+
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if status == 'open' %}active{% endif %}" href="?status=open">Open</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'in_progress' %}active{% endif %}" href="?status=in_progress">In Progress</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'resolved' %}active{% endif %}" href="?status=resolved">Resolved</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'all' %}active{% endif %}" href="?status=all">All</a></li>
+</ul>
+
+<div class="row g-3">
+  {% for ticket in tickets %}
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+          <div>
+            <h5 class="fw-semibold mb-1">{{ ticket.subject }}</h5>
+            <div class="small text-muted">
+              {{ ticket.customer_name|default:ticket.created_by.username|default:"Guest" }}
+              {% if ticket.email %} · <a href="mailto:{{ ticket.email }}">{{ ticket.email }}</a>{% endif %}
+              {% if ticket.seller %} · Seller: {{ ticket.seller.shop_name }}{% endif %}
+              · {{ ticket.created_at|date:"d M Y, H:i" }}
+            </div>
+          </div>
+          <span class="badge {% if ticket.status == 'open' %}bg-warning text-dark{% elif ticket.status == 'in_progress' %}bg-primary{% else %}bg-success{% endif %}">{{ ticket.get_status_display }}</span>
+        </div>
+        <p class="my-3">{{ ticket.message|linebreaksbr }}</p>
+        {% if ticket.resolution %}
+        <div class="alert alert-light border mb-3"><strong>Resolution:</strong> {{ ticket.resolution|linebreaksbr }}</div>
+        {% endif %}
+        <div class="d-flex flex-wrap gap-2">
+          {% if ticket.status != 'in_progress' and ticket.status != 'resolved' %}
+          <form method="post" action="{% url 'sellers:admin-ticket-action' pk=ticket.pk action='in-progress' %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-primary">Mark in progress</button>
+          </form>
+          {% endif %}
+          {% if ticket.status != 'resolved' %}
+          <form method="post" action="{% url 'sellers:admin-ticket-action' pk=ticket.pk action='resolve' %}" class="d-flex flex-grow-1 gap-2">
+            {% csrf_token %}
+            <input class="form-control form-control-sm" name="resolution" maxlength="2000" placeholder="Resolution / response (optional)">
+            <button class="btn btn-sm btn-success text-nowrap">Resolve</button>
+          </form>
+          {% else %}
+          <form method="post" action="{% url 'sellers:admin-ticket-action' pk=ticket.pk action='reopen' %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-warning">Reopen</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="alert alert-light border text-center">No support tickets in this view.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

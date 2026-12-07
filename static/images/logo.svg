@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Green Nest logo">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#2d6a4f" stroke="#d5b66e" stroke-width="3"/>
+  <path d="M31 53c-.4-11-1.6-20.8-6-31" fill="none" stroke="#f0d58a" stroke-linecap="round" stroke-width="3.5"/>
+  <path d="M26 34C14 32 9 24 11 12c11 0 19 5 19 15 0 3-1.4 5.5-4 7Z" fill="#a4d65e"/>
+  <path d="M29 25C28 14 35 7 51 8c.4 12-5 20-17 21-2-1-4-2-5-4Z" fill="#c5e86c"/>
+  <path d="M31 46c2-9 9-14 21-14-.7 12-7 19-18 19l-3-5Z" fill="#7ebc42"/>
+</svg>

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_admin_view %}Quote Requests{% else %}My Quote Requests{% endif %} — Green Nest{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">{% if is_admin_view %}Bulk Quote Requests{% else %}My Bulk Quote Requests{% endif %}</h2>
+    <p class="text-muted mb-0">Review buyer contact details and track follow-up status.</p>
+  </div>
+  {% if is_admin_view %}
+    <a href="{% url 'sellers:admin-dashboard' %}" class="btn btn-outline-secondary">Admin Dashboard</a>
+  {% else %}
+    <a href="{% url 'sellers:dashboard' %}" class="btn btn-outline-secondary">Seller Dashboard</a>
+  {% endif %}
+</div>
+
+{% if is_admin_view %}
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if status == 'all' %}active{% endif %}" href="?status=all">All</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'new' %}active{% endif %}" href="?status=new">New</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'contacted' %}active{% endif %}" href="?status=contacted">Contacted</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'closed' %}active{% endif %}" href="?status=closed">Closed</a></li>
+</ul>
+{% endif %}
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Buyer</th>
+          <th>Product</th>
+          {% if is_admin_view %}<th>Seller</th>{% endif %}
+          <th>Request</th>
+          <th>Contact</th>
+          <th>Status</th>
+          <th>Received</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for quote in quote_requests %}
+        <tr>
+          <td>
+            <strong>{{ quote.full_name }}</strong>
+            {% if quote.message %}<div class="small text-muted mt-1">{{ quote.message|linebreaksbr }}</div>{% endif %}
+          </td>
+          <td>{{ quote.product.name }}</td>
+          {% if is_admin_view %}<td>{{ quote.product.seller.shop_name }}</td>{% endif %}
+          <td>{{ quote.quantity }} units<br><small class="text-muted">{{ quote.delivery_district }}</small></td>
+          <td>
+            <a href="tel:{{ quote.phone }}">{{ quote.phone }}</a>
+            {% if quote.email %}<br><a href="mailto:{{ quote.email }}">{{ quote.email }}</a>{% endif %}
+          </td>
+          <td><span class="badge {% if quote.status == 'new' %}bg-warning text-dark{% elif quote.status == 'contacted' %}bg-info text-dark{% else %}bg-secondary{% endif %}">{{ quote.get_status_display }}</span></td>
+          <td>{{ quote.created_at|date:"d M Y, H:i" }}</td>
+          <td class="text-end text-nowrap">
+            {% if quote.status != 'contacted' %}
+            <form method="post" action="{% url 'sellers:quote-action' pk=quote.pk action='contacted' %}" class="d-inline">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-primary">Mark contacted</button>
+            </form>
+            {% endif %}
+            {% if quote.status != 'closed' %}
+            <form method="post" action="{% url 'sellers:quote-action' pk=quote.pk action='closed' %}" class="d-inline">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-secondary">Close</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="{% if is_admin_view %}8{% else %}7{% endif %}" class="text-center text-muted py-4">No quote requests found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

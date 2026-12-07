@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}My Profile — Green Nest{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+  <div class="col-md-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 fw-bold"><i class="bi bi-person-circle text-success"></i> My Profile</h4>
+        <a href="{% url 'accounts:profile-edit' %}" class="btn btn-outline-success btn-sm">Edit Profile</a>
+      </div>
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          {% if user.profile_photo %}
+          <img src="{{ user.profile_photo.url }}" class="rounded-circle shadow-sm" style="width: 80px; height: 80px; object-fit: cover;">
+          {% else %}
+          <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+            <i class="bi bi-person fs-1"></i>
+          </div>
+          {% endif %}
+          <div>
+            <h5 class="fw-bold mb-1">{{ user.get_full_name|default:user.username }}</h5>
+            <span class="badge bg-secondary text-uppercase">{{ user.role }}</span>
+            <small class="text-muted d-block mt-1">Member since {{ user.date_joined|date:"M Y" }}</small>
+          </div>
+        </div>
+
+        <ul class="list-group list-group-flush mb-4">
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span class="text-muted">Email</span>
+            <strong>{{ user.email }}</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span class="text-muted">Phone</span>
+            <strong>{{ user.phone|default:"Not provided" }}</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span class="text-muted">District</span>
+            <strong>{{ user.district|default:"Not provided" }}</strong>
+          </li>
+          {% if user.bio %}
+          <li class="list-group-item px-0">
+            <span class="text-muted d-block mb-1">Bio</span>
+            <p class="mb-0">{{ user.bio }}</p>
+          </li>
+          {% endif %}
+        </ul>
+
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="{% url 'orders:order-list' %}" class="btn btn-outline-success">
+            <i class="bi bi-box-seam"></i> Order History
+          </a>
+          {% if user.is_seller %}
+          <a href="{% url 'sellers:dashboard' %}" class="btn btn-success">
+            <i class="bi bi-speedometer2"></i> Seller Dashboard
+          </a>
+          {% elif not user.is_platform_admin %}
+          <a href="{% url 'sellers:seller-register' %}" class="btn btn-warning text-dark fw-bold">
+            <i class="bi bi-shop"></i> Become a Seller
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

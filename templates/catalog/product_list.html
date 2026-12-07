@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}Shop Plants — Green Nest{% endblock %}
+
+{% block content %}
+<h2 class="mb-1">🌿 Shop</h2>
+<p class="text-muted">Find plants, flowers, seedlings and seeds from trusted Uganda sellers.</p>
+
+<div class="row g-4">
+  <!-- Sidebar filters -->
+  <div class="col-lg-3">
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white fw-semibold">
+        <i class="bi bi-funnel"></i> Filter Products
+      </div>
+      <div class="card-body">
+        {% if filter %}
+        <form method="get">
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">Category</label>
+            {{ filter.form.category }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">Use Type</label>
+            {{ filter.form.use_type }}
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label fw-semibold small">Min Price (UGX)</label>
+              {{ filter.form.min_price }}
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-semibold small">Max Price (UGX)</label>
+              {{ filter.form.max_price }}
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">District</label>
+            {{ filter.form.district }}
+          </div>
+          <div class="form-check mb-2">
+            {{ filter.form.is_bulk_available }}
+            <label class="form-check-label" for="{{ filter.form.is_bulk_available.id_for_label }}">Bulk available</label>
+          </div>
+          <div class="form-check mb-3">
+            {{ filter.form.is_grafted }}
+            <label class="form-check-label" for="{{ filter.form.is_grafted.id_for_label }}">Grafted plants only</label>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Apply Filters</button>
+          <a href="{% url 'catalog:product-list' %}" class="btn btn-outline-secondary w-100 mt-2">Clear</a>
+        </form>
+        {% endif %}
+
+        <!-- Category quick links -->
+        <hr>
+        <h6 class="fw-semibold">Categories</h6>
+        <ul class="list-unstyled">
+          {% for cat in categories %}
+          <li class="mb-1">
+            <a href="{% url 'catalog:category-products' slug=cat.slug %}" class="text-decoration-none text-dark">
+              <i class="bi {{ cat.icon }}"></i> {{ cat.name }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product grid -->
+  <div class="col-lg-9">
+    {% if active_category %}
+    <h5 class="mb-3">{{ active_category.name }}</h5>
+    {% endif %}
+
+    <div class="row row-cols-2 row-cols-md-3 g-3">
+      {% for product in page_obj %}
+      <div class="col">
+        {% include 'catalog/_product_card.html' %}
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          <i class="bi bi-search"></i> No products found. Try adjusting your filters.
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <nav class="mt-4">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% for k,v in request.GET.items %}{% if k != 'page' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">
+            <i class="bi bi-chevron-left"></i>
+          </a>
+        </li>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+        <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+          <a class="page-link" href="?page={{ num }}{% for k,v in request.GET.items %}{% if k != 'page' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">{{ num }}</a>
+        </li>
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}{% for k,v in request.GET.items %}{% if k != 'page' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

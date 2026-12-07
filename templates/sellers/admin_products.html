@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Review Products — Green Nest Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+  <div>
+    <h2 class="fw-bold mb-1">Product Approvals</h2>
+    <p class="text-muted mb-0">Approve seller listings before they go live in the shop.</p>
+  </div>
+  <a href="{% url 'sellers:admin-sellers' %}" class="btn btn-outline-success">
+    <i class="bi bi-shop"></i> Review Sellers
+  </a>
+</div>
+
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item">
+    <a class="nav-link {% if status == 'pending' %}active{% endif %}" href="?status=pending">
+      Pending {% if pending_count %}<span class="badge bg-warning text-dark">{{ pending_count }}</span>{% endif %}
+    </a>
+  </li>
+  <li class="nav-item"><a class="nav-link {% if status == 'active' %}active{% endif %}" href="?status=active">Approved</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'paused' %}active{% endif %}" href="?status=paused">Paused</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'draft' %}active{% endif %}" href="?status=draft">Drafts</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'all' %}active{% endif %}" href="?status=all">All</a></li>
+</ul>
+
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th style="width:70px"></th>
+        <th>Product</th>
+        <th>Seller</th>
+        <th>Category</th>
+        <th>Price (UGX)</th>
+        <th>Status</th>
+        <th>Submitted</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+      <tr>
+        <td>
+          {% with img=p.get_primary_image %}
+            {% if img %}<img src="{{ img.image.url }}" alt="" class="rounded" style="width:56px;height:56px;object-fit:cover;">{% endif %}
+          {% endwith %}
+        </td>
+        <td>
+          <strong>{{ p.name }}</strong><br>
+          <small class="text-muted">{{ p.description|truncatechars:70 }}</small>
+        </td>
+        <td>
+          {{ p.seller.shop_name }}
+          {% if not p.seller.verified %}<br><span class="badge bg-warning text-dark">Seller unverified</span>{% endif %}
+        </td>
+        <td>{{ p.category|default:"—" }}</td>
+        <td>{% if p.variants.exists %}{{ p.base_price|floatformat:0 }}{% else %}—{% endif %}</td>
+        <td>
+          {% if p.status == 'active' %}<span class="badge bg-success">Approved</span>
+          {% elif p.status == 'pending' %}<span class="badge bg-warning text-dark">Pending</span>
+          {% elif p.status == 'paused' %}<span class="badge bg-secondary">Paused</span>
+          {% else %}<span class="badge bg-light text-dark border">Draft</span>{% endif %}
+        </td>
+        <td>{{ p.created_at|date:"d M Y" }}</td>
+        <td class="text-end text-nowrap">
+          {% if p.status != 'active' %}
+          <form method="post" action="{% url 'sellers:admin-product-action' pk=p.pk action='approve' %}" class="d-inline">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i> Approve</button>
+          </form>
+          {% endif %}
+          {% if p.status == 'pending' %}
+          <form method="post" action="{% url 'sellers:admin-product-action' pk=p.pk action='reject' %}" class="d-inline">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger">Reject</button>
+          </form>
+          {% elif p.status == 'active' %}
+          <form method="post" action="{% url 'sellers:admin-product-action' pk=p.pk action='pause' %}" class="d-inline">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-secondary">Pause</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8" class="text-center text-muted py-4">Nothing to review here.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

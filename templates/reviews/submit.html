@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Leave a Review — Green Nest{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-success text-white py-3">
+        <h4 class="mb-0 fw-bold">⭐ Rate &amp; Review Your Plant</h4>
+        {% if order_item %}
+        <small class="text-white-50">Reviewing: {{ order_item.product_name }} ({{ order_item.variant_name }})</small>
+        {% endif %}
+      </div>
+      <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {% if order_item %}
+          <input type="hidden" name="item_id" value="{{ order_item.id }}">
+          {% endif %}
+          {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<small class="text-muted d-block">{{ field.help_text }}</small>{% endif %}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+          </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-success btn-lg w-100 fw-bold">
+            Submit Review
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Checkout — Green Nest{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">🌿 Checkout</h2>
+
+<form method="post" id="checkoutForm">
+  {% csrf_token %}
+  <div class="row g-4">
+    <!-- Left: Delivery & contact details -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-success text-white fw-semibold">
+          <i class="bi bi-geo-alt"></i> Delivery &amp; Contact Details
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Recipient Full Name *</label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}<div class="text-danger small">{{ form.full_name.errors }}</div>{% endif %}
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Phone Number *</label>
+              {{ form.phone }}
+              <small class="text-muted">Used for delivery updates &amp; driver contact.</small>
+              {% if form.phone.errors %}<div class="text-danger small">{{ form.phone.errors }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">District *</label>
+              {{ form.delivery_district }}
+              {% if form.delivery_district.errors %}<div class="text-danger small">{{ form.delivery_district.errors }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Delivery Address / Landmark *</label>
+            {{ form.delivery_address }}
+            {% if form.delivery_address.errors %}<div class="text-danger small">{{ form.delivery_address.errors }}</div>{% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Delivery Zone (Uganda) *</label>
+            {{ form.delivery_zone }}
+            <small class="text-muted">Select zone to calculate shipping rate.</small>
+            {% if form.delivery_zone.errors %}<div class="text-danger small">{{ form.delivery_zone.errors }}</div>{% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Fulfillment Method</label>
+            <div class="d-flex gap-4">
+              {% for radio in form.fulfillment_method %}
+              <div class="form-check">
+                {{ radio.tag }}
+                <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Delivery Notes (Optional)</label>
+            {{ form.notes }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Order review & summary -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light fw-semibold">
+          <i class="bi bi-cart-check"></i> Items in Order
+        </div>
+        <div class="card-body p-0">
+          <ul class="list-group list-group-flush">
+            {% for item in cart %}
+            <li class="list-group-item d-flex justify-content-between lh-sm">
+              <div>
+                <h6 class="my-0">{{ item.variant.product.name }}</h6>
+                <small class="text-muted">{{ item.variant.name }} x {{ item.quantity }}</small><br>
+                <small class="text-success"><i class="bi bi-shop"></i> {{ item.variant.product.seller.shop_name }}</small>
+              </div>
+              <span class="text-muted">UGX {{ item.subtotal|floatformat:0 }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="card-footer bg-white">
+          <div class="d-flex justify-content-between mb-2">
+            <span>Subtotal:</span>
+            <span class="fw-semibold">UGX {{ cart.get_total|floatformat:0 }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span>Delivery Fee:</span>
+            <span class="fw-semibold text-primary" id="shippingFeeText">Select zone</span>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between fs-5 fw-bold text-success mb-3">
+            <span>Total Payable:</span>
+            <span id="grandTotalText">UGX {{ cart.get_total|floatformat:0 }}</span>
+          </div>
+          <button type="submit" class="btn btn-success btn-lg w-100">
+            <i class="bi bi-arrow-right-circle"></i> Proceed to Payment
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}

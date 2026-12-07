@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile.shop_name }} — Green Nest Nursery{% endblock %}
+
+{% block content %}
+<!-- Shop Banner / Header -->
+<div class="card border-0 shadow-sm mb-4 overflow-hidden" style="border-radius: 12px;">
+  <div class="bg-success text-white p-4" style="background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);">
+    <div class="d-flex align-items-center gap-4 flex-wrap">
+      {% if profile.logo %}
+      <img src="{{ profile.logo.url }}" alt="{{ profile.shop_name }}" class="rounded-circle border border-3 border-white shadow" style="width: 100px; height: 100px; object-fit: cover;">
+      {% else %}
+      <div class="rounded-circle bg-white text-success d-flex align-items-center justify-content-center shadow" style="width: 100px; height: 100px;">
+        <i class="bi bi-shop fs-1"></i>
+      </div>
+      {% endif %}
+      <div>
+        <h2 class="fw-bold mb-1">{{ profile.shop_name }}</h2>
+        <div class="d-flex gap-3 align-items-center flex-wrap">
+          <span><i class="bi bi-geo-alt-fill"></i> {{ profile.district }}, Uganda</span>
+          {% if profile.verified %}
+          <span class="badge bg-light text-success fw-bold"><i class="bi bi-patch-check-fill"></i> Verified Nursery</span>
+          {% endif %}
+          <span><i class="bi bi-telephone-fill"></i> {{ profile.phone }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% if profile.bio %}
+  <div class="card-body bg-light">
+    <p class="mb-0 text-muted">{{ profile.bio }}</p>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Products from this shop -->
+<div class="mb-5">
+  <h4 class="fw-bold mb-3">Plants &amp; Products Available ({{ products.count }})</h4>
+  <div class="row row-cols-2 row-cols-md-4 g-3">
+    {% for product in products %}
+    <div class="col">
+      {% include 'catalog/_product_card.html' with product=product %}
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <div class="alert alert-light border text-center py-4">
+        <p class="mb-0 text-muted">This seller currently has no active product listings.</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

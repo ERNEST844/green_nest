@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Register Your Nursery / Plant Shop — Green Nest{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+  <div class="col-md-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-success text-white py-3">
+        <h4 class="mb-0 fw-bold"><i class="bi bi-shop"></i> Open Your Plant Shop on Green Nest</h4>
+        <small class="text-white-50">Reach thousands of plant buyers, landscapers, and farmers across Uganda.</small>
+      </div>
+      <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Shop / Nursery Name *</label>
+            {{ form.shop_name }}
+            {% if form.shop_name.errors %}<div class="text-danger small">{{ form.shop_name.errors }}</div>{% endif %}
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Contact Phone *</label>
+              {{ form.phone }}
+              {% if form.phone.errors %}<div class="text-danger small">{{ form.phone.errors }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Contact Email *</label>
+              {{ form.email }}
+              {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">District (Uganda) *</label>
+              {{ form.district }}
+              {% if form.district.errors %}<div class="text-danger small">{{ form.district.errors }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Physical Nursery Location / Street</label>
+              {{ form.address }}
+              {% if form.address.errors %}<div class="text-danger small">{{ form.address.errors }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">About Your Shop / Plant Varieties Grown</label>
+            {{ form.bio }}
+          </div>
+
+          <div class="card bg-light border-0 p-3 mb-4">
+            <h6 class="fw-bold text-success"><i class="bi bi-phone"></i> Mobile Money Payout Details</h6>
+            <small class="text-muted mb-2 d-block">Used to remit your earnings when buyers confirm delivery.</small>
+            <div class="row">
+              <div class="col-md-6 mb-2">
+                <label class="form-label small fw-semibold">MTN MoMo Number</label>
+                {{ form.momo_number }}
+              </div>
+              <div class="col-md-6 mb-2">
+                <label class="form-label small fw-semibold">Airtel Money Number</label>
+                {{ form.airtel_number }}
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Shop Logo / Photo</label>
+              {{ form.logo }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Banner Image</label>
+              {{ form.banner }}
+            </div>
+          </div>
+
+          <div class="alert alert-success border-success mb-3">
+            <h6 class="fw-bold mb-1"><i class="bi bi-percent"></i> Platform commission: {{ form.commission_rate_display }}%</h6>
+            <p class="small mb-0">
+              Green Nest keeps {{ form.commission_rate_display }}% of the price of every item you sell,
+              and the rest is your earnings. {{ form.commission_example }}
+              Earnings count once an item is marked delivered.
+            </p>
+          </div>
+
+          <div class="form-check mb-4">
+            {{ form.agree_commission }}
+            <label class="form-check-label fw-semibold" for="{{ form.agree_commission.id_for_label }}">
+              {{ form.agree_commission.label }}
+            </label>
+            {% if form.agree_commission.errors %}<div class="text-danger small">{{ form.agree_commission.errors }}</div>{% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-success btn-lg w-100 fw-bold">
+            <i class="bi bi-check2-circle"></i> Create Shop Profile
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

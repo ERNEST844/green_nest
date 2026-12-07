@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" role="img" aria-label="Airtel logo">
+  <rect width="220" height="80" fill="#e60017"/>
+  <path d="M44 18c20-10 41 5 41 25 0 20-17 30-38 30-11 0-20-4-28-12 9-4 18-9 25-16 8-8 12-18 0-27z" fill="#ffffff"/>
+  <path d="M58 18c4 4 8 10 11 18 4 9 5 16 5 22 0 12-7 21-19 26-7 3-15 4-23 3 7-2 15-7 21-15 7-8 11-17 14-31 2-7 1-14-9-23z" fill="#e60017" opacity="0.95"/>
+  <text x="112" y="52" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" fill="#ffffff" letter-spacing="-2">airtel</text>
+</svg>

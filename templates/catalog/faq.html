@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}FAQ — Green Nest{% endblock %}
+{% block meta_description %}Answers to common questions about ordering, paying, delivery, reviews and selling on Green Nest.{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <h1 class="fw-bold mb-1">Frequently asked questions</h1>
+    <p class="text-muted">Can't find your answer? <a href="{% url 'catalog:contact' %}">Contact us</a>.</p>
+
+    <div class="input-group mb-4">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="search" id="faqSearch" class="form-control" placeholder="Search the FAQ, e.g. delivery, MoMo, reviews" aria-label="Search the FAQ">
+    </div>
+    <p id="faqEmpty" class="text-muted d-none">No questions match your search. <a href="{% url 'catalog:contact' %}">Ask us directly</a>.</p>
+
+    <div class="accordion" id="faqAccordion">
+
+      <div class="accordion-item faq-item">
+        <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">How do I place an order?</button></h2>
+        <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">
+          Browse the <a href="{% url 'catalog:product-list' %}">shop</a>, open a product, choose a size or pack and add it to your cart. At checkout enter your delivery details, pick a payment method and confirm. You need an account to check out, and you can track the order from <em>Orders</em> afterwards.
+        </div></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">Which payment methods can I use?</button></h2>
+        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">
+          You can pay with MTN MoMo or Airtel Money (a payment prompt is sent to your phone for you to approve) or choose cash on delivery. All prices are in Ugandan shillings (UGX).
+        </div></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">My mobile money payment failed. Was I charged?</button></h2>
+        <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">
+          If the payment request fails or is not approved, the order stays unpaid and you can try again from the order page. Unpaid orders are cancelled automatically after a while. If money left your account but the order still shows as unpaid, <a href="{% url 'catalog:contact' %}">contact us</a> with your order number and we will check it with you.
+        </div></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">How much does delivery cost and how long does it take?</button></h2>
+        <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">
+          Delivery is priced by zone (Kampala, Central, Eastern, Western and Northern regions), starting from UGX 5,000 within Kampala. The exact fee is shown at checkout before you pay. Perishable plants show how soon they ship on the product page.
+        </div></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">Can I collect my order instead?</button></h2>
+        <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">
+          Our <a href="/delivery/pickup-points/">pickup points</a> page lists places where you can collect. At the moment checkout still asks for a delivery address, so please contact us if you would like to arrange collection.
+        </div></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6">How do I know the sellers and plants are genuine?</button></h2>
+        <div id="q6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">
+          Shops are verified by our team before they can sell, and each new listing is approved before buyers can see it. Reviews can only be left by people who received the item, and are checked by an administrator before they appear.
+        </div></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q7">My plant arrived damaged or not as described. What now?</button></h2>
+        <div id="q7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">
+          Please <a href="{% url 'catalog:contact' %}">contact us</a> as soon as you notice, with your order number and, if you can, a photo. We will work with the seller to find a fair solution.
+        </div></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q8">I need a large quantity. Can I get a bulk price?</button></h2>
+        <div id="q8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">
+          Where a seller offers bulk orders, the product page shows a <em>Request Bulk Quote</em> button. Fill in the quantity and your details and the seller will contact you. For more than 99 of one item, a quote request is the way to go.
+        </div></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q9">When should I plant, and how do I care for my plants?</button></h2>
+        <div id="q9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">
+          See our <a href="{% url 'guides:list' %}">care guides</a> and the <a href="{% url 'guides:calendar' %}">planting calendar</a>, which suggests what to plant by region and month.
+        </div></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q10">How do I sell on Green Nest?</button></h2>
+        <div id="q10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">
+          Create an account, choose the seller role and complete your <a href="{% url 'sellers:seller-register' %}">shop profile</a>. Once our team verifies your shop you can list products with photos, sizes, prices and stock, and manage orders from your Seller Hub.
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  var box = document.getElementById('faqSearch');
+  var items = document.querySelectorAll('.faq-item');
+  var empty = document.getElementById('faqEmpty');
+  box.addEventListener('input', function () {
+    var term = box.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (item) {
+      var match = !term || item.textContent.toLowerCase().indexOf(term) !== -1;
+      item.classList.toggle('d-none', !match);
+      if (match) { shown += 1; }
+    });
+    empty.classList.toggle('d-none', shown !== 0);
+  });
+})();
+</script>
+{% endblock %}

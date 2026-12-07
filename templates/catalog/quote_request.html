@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Request Bulk Quote — Green Nest{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="fw-bold mb-1">📋 Request Bulk Quote</h3>
+        <p class="text-muted mb-4">
+          For <strong>{{ product.name }}</strong> from
+          <a href="/sellers/{{ product.seller.slug }}/">{{ product.seller.shop_name }}</a>
+        </p>
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<small class="text-muted">{{ field.help_text }}</small>{% endif %}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+          </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-success w-100">
+            <i class="bi bi-send"></i> Send Quote Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

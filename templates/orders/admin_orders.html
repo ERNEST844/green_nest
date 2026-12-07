@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Admin Orders Management — Green Nest{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h2 class="fw-bold">Platform Orders (Admin)</h2>
+  <p class="text-muted">Master overview of all transactions across all sellers.</p>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Order #</th>
+        <th>Buyer</th>
+        <th>Total (UGX)</th>
+        <th>District</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td><strong>{{ order.order_number }}</strong></td>
+        <td>{{ order.buyer.get_full_name|default:order.buyer.username }}</td>
+        <td>{{ order.total|floatformat:0 }}</td>
+        <td>{{ order.delivery_district }}</td>
+        <td><span class="badge bg-success">{{ order.get_status_display }}</span></td>
+        <td>{{ order.created_at|date:"d M Y, H:i" }}</td>
+        <td>
+          <a href="{% url 'orders:order-detail' pk=order.id %}" class="btn btn-sm btn-outline-secondary">Details</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-center text-muted py-4">No orders placed yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

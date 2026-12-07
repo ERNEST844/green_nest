@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block title %}Green Nest — Uganda's Plant & Seed Marketplace{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-banner p-5 mb-4 rounded-3 text-white">
+  <div class="hero-overlay"></div>
+  <div class="container-fluid py-4 position-relative">
+    <h1 class="display-5 fw-bold">Fresh Plants, Seedlings &amp; Seeds Delivered to Your Doorstep</h1>
+    <p class="col-md-9 fs-5 text-light opacity-90">
+      Direct from certified local nurseries and farmers across Uganda. From indoor monsteras and outdoor fruit trees to agricultural seedlings and viable seeds.
+    </p>
+    <div class="d-flex gap-3 flex-wrap mt-4">
+      <a href="{% url 'catalog:product-list' %}" class="btn btn-warning btn-lg fw-bold text-dark px-4">
+        <i class="bi bi-bag"></i> Browse Products
+      </a>
+      <a href="{% url 'sellers:seller-register' %}" class="btn btn-outline-light btn-lg px-4">
+        <i class="bi bi-shop"></i> Sell on Green Nest
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Category Highlights -->
+<div class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0">Shop by Category</h3>
+    <a href="{% url 'catalog:product-list' %}" class="text-success text-decoration-none fw-semibold">View All &rarr;</a>
+  </div>
+  <div class="row row-cols-2 row-cols-md-4 g-3">
+    {% for cat in categories %}
+    <div class="col">
+      <a href="{% url 'catalog:category-products' slug=cat.slug %}" class="text-decoration-none text-dark">
+        <div class="card h-100 border-0 shadow-sm category-card">
+          <div class="category-image-wrap">
+            <img src="{{ cat.default_image_url }}" alt="{{ cat.name }}" class="category-image" />
+          </div>
+          <div class="card-body text-center py-3 px-3">
+            <h6 class="card-title fw-bold mb-0">{{ cat.name }}</h6>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Featured Products -->
+<div class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h3 class="fw-bold mb-0">Featured Plants &amp; Trees</h3>
+      <p class="text-muted small mb-0">Handpicked healthy selections ready for transit</p>
+    </div>
+    <a href="{% url 'catalog:product-list' %}" class="text-success text-decoration-none fw-semibold">See More &rarr;</a>
+  </div>
+  <div class="row row-cols-2 row-cols-md-4 g-3">
+    {% for product in featured_products %}
+    <div class="col">
+      {% include 'catalog/_product_card.html' with product=product %}
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <div class="alert alert-light border text-center py-4">
+        <p class="mb-0 text-muted">Products are being added. Check back shortly!</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Why Choose Green Nest -->
+<div class="row g-4 my-5 py-4 border-top border-bottom">
+  <div class="col-md-3 text-center">
+    <i class="bi bi-shield-check text-success fs-1"></i>
+    <h5 class="fw-bold mt-2">Verified Sellers</h5>
+    <p class="text-muted small">All nurseries and farmers are verified for healthy, genuine plant varieties.</p>
+  </div>
+  <div class="col-md-3 text-center">
+    <i class="bi bi-truck text-success fs-1"></i>
+    <h5 class="fw-bold mt-2">Safe Transit</h5>
+    <p class="text-muted small">Specialized handling for live, perishable potted plants and grafted seedlings.</p>
+  </div>
+  <div class="col-md-3 text-center">
+    <i class="bi bi-phone text-success fs-1"></i>
+    <h5 class="fw-bold mt-2">MoMo, Airtel &amp; Cash</h5>
+    <p class="text-muted small">Pay with MTN MoMo or Airtel Money, or choose cash on delivery.</p>
+  </div>
+  <div class="col-md-3 text-center">
+    <i class="bi bi-book text-success fs-1"></i>
+    <h5 class="fw-bold mt-2">Care &amp; Planting Guides</h5>
+    <p class="text-muted small">Detailed regional calendar and care instructions for every plant purchased.</p>
+  </div>
+</div>
+
+<!-- How it works -->
+<div class="mb-5">
+  <h3 class="fw-bold mb-3 text-center">How Green Nest works</h3>
+  <div class="row g-4 text-center">
+    <div class="col-md-4">
+      <span class="step-number mb-2">1</span>
+      <h5 class="fw-bold">Browse &amp; choose</h5>
+      <p class="text-muted small mb-0">Find plants, seedlings and seeds from verified nurseries and pick the size or pack you want.</p>
+    </div>
+    <div class="col-md-4">
+      <span class="step-number mb-2">2</span>
+      <h5 class="fw-bold">Order &amp; pay</h5>
+      <p class="text-muted small mb-0">Check out with your delivery details and pay by mobile money or on delivery.</p>
+    </div>
+    <div class="col-md-4">
+      <span class="step-number mb-2">3</span>
+      <h5 class="fw-bold">Receive &amp; grow</h5>
+      <p class="text-muted small mb-0">Track your order, then use our care guides and planting calendar to help it thrive.</p>
+    </div>
+  </div>
+  <p class="text-center mt-3 mb-0"><a href="{% url 'catalog:about' %}" class="text-success fw-semibold text-decoration-none">More about Green Nest &rarr;</a></p>
+</div>
+
+{% if SITE.video_url %}
+<div class="mb-5">
+  <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm">
+    <iframe src="{{ SITE.video_url }}" title="About Green Nest" loading="lazy" allowfullscreen></iframe>
+  </div>
+</div>
+{% endif %}
+
+<!-- Recent Products -->
+<div class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0">Recently Added Listings</h3>
+    <a href="{% url 'catalog:product-list' %}" class="text-success text-decoration-none fw-semibold">View All &rarr;</a>
+  </div>
+  <div class="row row-cols-2 row-cols-md-4 g-3">
+    {% for product in recent_products %}
+    <div class="col">
+      {% include 'catalog/_product_card.html' with product=product %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

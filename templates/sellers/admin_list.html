@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Manage Sellers — Green Nest Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+  <div>
+    <h2 class="fw-bold mb-1">Seller Verification &amp; Accounts</h2>
+    <p class="text-muted mb-0">Review nursery sellers applying to trade on Green Nest.</p>
+  </div>
+  <a href="{% url 'sellers:admin-products' %}" class="btn btn-outline-success">
+    <i class="bi bi-box-seam"></i> Review Products
+  </a>
+</div>
+
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if status == 'all' %}active{% endif %}" href="?status=all">All</a></li>
+  <li class="nav-item">
+    <a class="nav-link {% if status == 'pending' %}active{% endif %}" href="?status=pending">
+      Pending {% if pending_count %}<span class="badge bg-warning text-dark">{{ pending_count }}</span>{% endif %}
+    </a>
+  </li>
+  <li class="nav-item"><a class="nav-link {% if status == 'verified' %}active{% endif %}" href="?status=verified">Verified</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'suspended' %}active{% endif %}" href="?status=suspended">Suspended</a></li>
+</ul>
+
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Shop Name</th>
+        <th>Owner</th>
+        <th>District</th>
+        <th>Phone</th>
+        <th>Status</th>
+        <th>Joined</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in sellers %}
+      <tr>
+        <td>
+          <strong>{{ s.shop_name }}</strong><br>
+          <small><a href="{% url 'sellers:shop' slug=s.slug %}" target="_blank">View Shop &rarr;</a></small>
+        </td>
+        <td>{{ s.user.email }}</td>
+        <td>{{ s.district }}</td>
+        <td>{{ s.phone }}</td>
+        <td>
+          {% if s.verified %}
+          <span class="badge bg-success"><i class="bi bi-check-circle"></i> Verified</span>
+          {% else %}
+          <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Pending Verification</span>
+          {% endif %}
+          {% if s.suspended %}
+          <span class="badge bg-danger">Suspended</span>
+          {% endif %}
+        </td>
+        <td>{{ s.created_at|date:"d M Y" }}</td>
+        <td class="text-end text-nowrap">
+          {% if not s.verified %}
+          <form method="post" action="{% url 'sellers:admin-seller-action' pk=s.pk action='approve' %}" class="d-inline">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i> Approve</button>
+          </form>
+          {% else %}
+          <form method="post" action="{% url 'sellers:admin-seller-action' pk=s.pk action='revoke' %}" class="d-inline">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-secondary">Revoke</button>
+          </form>
+          {% endif %}
+          {% if s.suspended %}
+          <form method="post" action="{% url 'sellers:admin-seller-action' pk=s.pk action='unsuspend' %}" class="d-inline">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-success">Reinstate</button>
+          </form>
+          {% else %}
+          <form method="post" action="{% url 'sellers:admin-seller-action' pk=s.pk action='suspend' %}" class="d-inline"
+                onsubmit="return confirm('Suspend {{ s.shop_name|escapejs }}?');">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger">Suspend</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-center text-muted py-4">No sellers in this view.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

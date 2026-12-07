@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Review Moderation — Green Nest Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Review Moderation</h2>
+    <p class="text-muted mb-0">Only approved reviews are visible on public product pages.</p>
+  </div>
+  <a href="{% url 'sellers:admin-dashboard' %}" class="btn btn-outline-secondary">Admin Dashboard</a>
+</div>
+
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if status == 'pending' %}active{% endif %}" href="?status=pending">Pending</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'approved' %}active{% endif %}" href="?status=approved">Approved</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'flagged' %}active{% endif %}" href="?status=flagged">Flagged</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'all' %}active{% endif %}" href="?status=all">All</a></li>
+</ul>
+
+<div class="row g-3">
+  {% for review in reviews %}
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+          <div>
+            <h5 class="fw-semibold mb-1">{{ review.title|default:review.product.name|default:"Buyer review" }}</h5>
+            <div class="small text-muted">
+              By {{ review.buyer.get_full_name|default:review.buyer.username }}
+              {% if review.product %} · <a href="{% url 'catalog:product-detail' slug=review.product.slug %}">{{ review.product.name }}</a>{% endif %}
+              {% if review.seller %} · {{ review.seller.shop_name }}{% endif %}
+              · {{ review.created_at|date:"d M Y, H:i" }}
+            </div>
+          </div>
+          <span class="badge {% if review.moderation_status == 'pending' %}bg-warning text-dark{% elif review.moderation_status == 'approved' %}bg-success{% else %}bg-danger{% endif %}">
+            {{ review.get_moderation_status_display }} · {{ review.rating }}/5
+          </span>
+        </div>
+        <p class="my-3">{{ review.comment|linebreaksbr }}</p>
+        {% if review.photo_proof %}<a href="{{ review.photo_proof.url }}" target="_blank" rel="noopener">View buyer photo</a>{% endif %}
+        {% if review.flagged_reason %}<div class="alert alert-warning mt-3 mb-0"><strong>Moderation note:</strong> {{ review.flagged_reason }}</div>{% endif %}
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          {% if review.moderation_status != 'approved' %}
+          <form method="post" action="{% url 'sellers:admin-review-action' pk=review.pk action='approve' %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-success">Approve and publish</button>
+          </form>
+          {% endif %}
+          {% if review.moderation_status != 'flagged' %}
+          <form method="post" action="{% url 'sellers:admin-review-action' pk=review.pk action='flag' %}" class="d-flex flex-grow-1 gap-2">
+            {% csrf_token %}
+            <input class="form-control form-control-sm" name="flagged_reason" maxlength="2000" placeholder="Reason (optional)">
+            <button class="btn btn-sm btn-outline-danger text-nowrap">Flag and hide</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="alert alert-light border text-center">No reviews in this view.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

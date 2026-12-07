@@ -1,0 +1,29 @@
+# Secrets and local config - never commit these
+.env
+*.sqlite3
+db.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated files
+staticfiles/
+
+# User uploads (media/categories/ is kept: the site needs those images)
+media/products/
+media/review_photos/
+media/profiles/
+media/seller_logos/
+media/seller_banners/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Files moved out of the project, waiting to be deleted
+_removed/

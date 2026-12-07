@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}{% if order.payment.method == 'cash_on_delivery' %}Order Placed{% else %}Payment Successful{% endif %} — Green Nest{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+  <div class="col-md-6 text-center">
+    <div class="card shadow-sm border-0 p-4">
+      <div class="card-body">
+        <i class="bi bi-check-circle-fill text-success" style="font-size: 4.5rem;"></i>
+        {% if order.payment.method == 'cash_on_delivery' %}
+        <h2 class="mt-3 fw-bold">Order Placed!</h2>
+        <p class="text-muted">
+          Thank you for your order. You will pay in cash when it is delivered, and the sellers are now preparing your plants.
+        </p>
+        {% else %}
+        <h2 class="mt-3 fw-bold">Payment Confirmed!</h2>
+        <p class="text-muted">
+          Thank you for your order. Your payment has been received and the sellers are now preparing your plants.
+        </p>
+        {% endif %}
+
+        {% if order %}
+        <div class="alert alert-light border text-start my-4">
+          <p class="mb-1"><strong>Order number:</strong> {{ order.order_number }}</p>
+          {% if order.payment.method == 'cash_on_delivery' %}
+          <p class="mb-1"><strong>Amount to pay on delivery:</strong> UGX {{ order.total|floatformat:0 }}</p>
+          {% else %}
+          <p class="mb-1"><strong>Total Paid:</strong> UGX {{ order.total|floatformat:0 }}</p>
+          {% endif %}
+          <p class="mb-1"><strong>Delivery District:</strong> {{ order.delivery_district }}</p>
+          <p class="mb-0"><strong>Status:</strong> <span class="badge bg-success">{{ order.get_status_display }}</span></p>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3">
+          <a href="{% url 'orders:order-detail' pk=order.id %}" class="btn btn-success">
+            <i class="bi bi-box-seam"></i> Track Order
+          </a>
+          <a href="{% url 'catalog:home' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-house"></i> Back Home
+          </a>
+        </div>
+        {% else %}
+        <a href="{% url 'catalog:home' %}" class="btn btn-success">Back to Home</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About Us — Green Nest{% endblock %}
+{% block meta_description %}Green Nest connects Ugandan plant lovers, farmers and gardeners with verified local nurseries. Learn who we are and how the marketplace works.{% endblock %}
+
+{% block content %}
+<div class="page-hero p-4 p-md-5 mb-5">
+  <h1 class="fw-bold">Growing Uganda, one plant at a time 🌿</h1>
+  <p class="fs-5 mb-4 col-lg-9">
+    Green Nest is an online marketplace where Ugandan nurseries and growers sell indoor plants, flowers,
+    fruit trees, tree seedlings and seeds, and where buyers can order them with local payment methods and
+    have them delivered across the country.
+  </p>
+  <a href="{% url 'catalog:product-list' %}" class="btn btn-warning btn-lg fw-bold me-2"><i class="bi bi-bag"></i> Start shopping</a>
+  <a href="{% url 'sellers:seller-register' %}" class="btn btn-outline-light btn-lg"><i class="bi bi-shop"></i> Sell on Green Nest</a>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-lg-6">
+    <h2 class="h3 fw-bold">Why we exist</h2>
+    <p>
+      Finding healthy, correctly labelled plants in Uganda often means travelling from nursery to nursery,
+      and good nurseries often have no way to reach buyers beyond their own town. Green Nest puts both sides
+      in one place: buyers see what is actually available, at what price and from whom, and sellers get a
+      shop front, an order manager and a way to be paid through the mobile money people already use.
+    </p>
+    <p class="mb-0">
+      We focus on information that matters for living things: plant age and height, grafted or not, how soon
+      a perishable item must ship, and seed germination rates and expiry dates.
+    </p>
+  </div>
+  <div class="col-lg-6">
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+          <i class="bi bi-patch-check text-success fs-2"></i>
+          <h3 class="h6 fw-bold mt-2">Verified sellers</h3>
+          <p class="small text-muted mb-0">Every shop is checked by our team, and every listing is approved before buyers can see it.</p>
+        </div></div>
+      </div>
+      <div class="col-sm-6">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+          <i class="bi bi-phone text-success fs-2"></i>
+          <h3 class="h6 fw-bold mt-2">Pay your way</h3>
+          <p class="small text-muted mb-0">MTN MoMo, Airtel Money or cash on delivery, with prices in Ugandan shillings.</p>
+        </div></div>
+      </div>
+      <div class="col-sm-6">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+          <i class="bi bi-truck text-success fs-2"></i>
+          <h3 class="h6 fw-bold mt-2">Delivery across Uganda</h3>
+          <p class="small text-muted mb-0">Delivery zones for Kampala, Central, Eastern, Western and Northern regions, with the fee shown before you pay.</p>
+        </div></div>
+      </div>
+      <div class="col-sm-6">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+          <i class="bi bi-book text-success fs-2"></i>
+          <h3 class="h6 fw-bold mt-2">Grow with confidence</h3>
+          <p class="small text-muted mb-0">Care guides and a planting calendar by region and month help your plants thrive after they arrive.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="h3 fw-bold mb-3">How it works</h2>
+<div class="row g-4 mb-5">
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm h-100"><div class="card-body">
+      <h3 class="h5 fw-bold mb-3">For buyers</h3>
+      <ol class="list-unstyled mb-0">
+        <li class="d-flex gap-3 mb-3"><span class="step-number">1</span><span><strong>Browse</strong> by category or filter by price, district and plant type.</span></li>
+        <li class="d-flex gap-3 mb-3"><span class="step-number">2</span><span><strong>Choose</strong> a size or pack, add it to your cart and check out with your delivery details.</span></li>
+        <li class="d-flex gap-3"><span class="step-number">3</span><span><strong>Pay and track</strong> your order as the seller prepares, dispatches and delivers it, then leave a review.</span></li>
+      </ol>
+    </div></div>
+  </div>
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm h-100"><div class="card-body">
+      <h3 class="h5 fw-bold mb-3">For sellers</h3>
+      <ol class="list-unstyled mb-0">
+        <li class="d-flex gap-3 mb-3"><span class="step-number">1</span><span><strong>Register</strong> your nursery or shop and wait for verification.</span></li>
+        <li class="d-flex gap-3 mb-3"><span class="step-number">2</span><span><strong>List</strong> your plants with photos, sizes, prices and stock.</span></li>
+        <li class="d-flex gap-3"><span class="step-number">3</span><span><strong>Fulfil</strong> orders from your Seller Hub and respond to bulk quote requests.</span></li>
+      </ol>
+    </div></div>
+  </div>
+</div>
+
+<div class="text-center border rounded-3 bg-white p-4 mb-2">
+  <h2 class="h4 fw-bold">Questions? We are happy to help.</h2>
+  <a href="{% url 'catalog:faq' %}" class="btn btn-outline-success me-2"><i class="bi bi-question-circle"></i> Read the FAQ</a>
+  <a href="{% url 'catalog:contact' %}" class="btn btn-success"><i class="bi bi-envelope"></i> Contact us</a>
+</div>
+{% endblock %}

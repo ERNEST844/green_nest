@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard — Green Nest{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-0">Platform Admin Dashboard</h2>
+      <small class="text-muted">Operations summary and moderation overview.</small>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="card shadow-sm h-100 text-center">
+        <div class="card-body">
+          <h3 class="fw-bold">{{ stats.pending_sellers }}</h3>
+          <p class="text-muted mb-0">Pending Sellers</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card shadow-sm h-100 text-center">
+        <div class="card-body">
+          <h3 class="fw-bold">{{ stats.pending_products }}</h3>
+          <p class="text-muted mb-0">Pending Products</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card shadow-sm h-100 text-center">
+        <div class="card-body">
+          <h3 class="fw-bold">{{ stats.quote_requests }}</h3>
+          <p class="text-muted mb-0">New Quote Requests</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card shadow-sm h-100 text-center">
+        <div class="card-body">
+          <h3 class="fw-bold">{{ stats.open_tickets }}</h3>
+          <p class="text-muted mb-0">Open Support Tickets</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card shadow-sm h-100 text-center">
+        <div class="card-body">
+          <h3 class="fw-bold">{{ stats.pending_reviews }}</h3>
+          <p class="text-muted mb-0">Reviews to Moderate</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 flex-wrap mb-4">
+    <a class="btn btn-outline-success" href="{% url 'sellers:admin-quotes' %}">Manage Quotes</a>
+    <a class="btn btn-outline-danger" href="{% url 'sellers:admin-tickets' %}">Manage Support Tickets</a>
+    <a class="btn btn-outline-primary" href="{% url 'sellers:admin-reviews' %}">Moderate Reviews</a>
+    <a class="btn btn-outline-secondary" href="{% url 'sellers:admin-sellers' %}">Manage Sellers</a>
+    <a class="btn btn-outline-secondary" href="{% url 'sellers:admin-products' %}">Manage Products</a>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white fw-semibold">
+          Recent Quote Requests
+        </div>
+        <div class="card-body">
+          {% if recent_quotes %}
+            {% for quote in recent_quotes %}
+              <div class="border-bottom pb-3 mb-3">
+                <div class="fw-semibold">{{ quote.full_name }} · {{ quote.product.name }}</div>
+                <div class="small text-muted">{{ quote.quantity }} units · {{ quote.delivery_district }}</div>
+                <div class="small text-muted">{{ quote.created_at|date:"d M Y" }}</div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="text-muted mb-0">No new quote requests.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white fw-semibold">
+          Open Support Tickets
+        </div>
+        <div class="card-body">
+          {% if open_tickets %}
+            {% for ticket in open_tickets %}
+              <div class="border-bottom pb-3 mb-3">
+                <div class="fw-semibold">{{ ticket.subject }}</div>
+                <div class="small text-muted">{{ ticket.customer_name }} · {{ ticket.created_at|date:"d M Y" }}</div>
+                <div class="small text-muted">{{ ticket.status }}</div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="text-muted mb-0">No open tickets.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
