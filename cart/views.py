@@ -93,3 +93,10 @@ def cart_remove_view(request):
     variant = _get_variant(request)
     cart.remove(variant)
     return redirect('cart:cart-detail')
+
+
+@require_POST
+def cart_clear_view(request):
+    Cart(request).clear()
+    messages.info(request, 'Your cart is now empty.')
+    return redirect('cart:cart-detail')

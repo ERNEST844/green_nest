@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Site Map — Green Nest{% endblock %}
+{% block meta_description %}A map of every section of Green Nest: shop categories, care guides, delivery, account pages and company information.{% endblock %}
+
+{% block content %}
+<h1 class="fw-bold mb-1">Site map</h1>
+<p class="text-muted mb-4">The structure of Green Nest at a glance.</p>
+
+<div class="row g-4">
+  <div class="col-md-6 col-lg-4">
+    <h2 class="h5 fw-bold text-success">Shop</h2>
+    <ul class="list-unstyled">
+      <li><a href="{% url 'catalog:product-list' %}">All products</a></li>
+      {% for category in top_level_categories %}
+      <li class="mt-2">
+        <a href="{% url 'catalog:category-products' slug=category.slug %}" class="fw-semibold">{{ category.name }}</a>
+        {% if category.children.all %}
+        <ul class="list-unstyled ms-3">
+          {% for child in category.children.all %}
+          <li><a href="{% url 'catalog:category-products' slug=child.slug %}">{{ child.name }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <h2 class="h5 fw-bold text-success">Learn &amp; plan</h2>
+    <ul class="list-unstyled">
+      <li><a href="{% url 'guides:list' %}">Care guides</a></li>
+      <li><a href="{% url 'guides:calendar' %}">Planting calendar</a></li>
+      <li><a href="/delivery/pickup-points/">Pickup points</a></li>
+    </ul>
+
+    <h2 class="h5 fw-bold text-success mt-4">Buying</h2>
+    <ul class="list-unstyled">
+      <li><a href="{% url 'cart:cart-detail' %}">Shopping cart</a></li>
+      <li><a href="{% url 'orders:order-list' %}">My orders</a></li>
+    </ul>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <h2 class="h5 fw-bold text-success">Account</h2>
+    <ul class="list-unstyled">
+      <li><a href="/accounts/login/">Log in</a></li>
+      <li><a href="{% url 'accounts:register' %}">Register</a></li>
+      <li><a href="{% url 'accounts:profile' %}">My profile</a></li>
+    </ul>
+
+    <h2 class="h5 fw-bold text-success mt-4">Sell with us</h2>
+    <ul class="list-unstyled">
+      <li><a href="{% url 'sellers:seller-register' %}">Become a seller</a></li>
+      <li><a href="{% url 'sellers:dashboard' %}">Seller Hub</a></li>
+    </ul>
+
+    <h2 class="h5 fw-bold text-success mt-4">Company</h2>
+    <ul class="list-unstyled">
+      <li><a href="{% url 'catalog:about' %}">About us</a></li>
+      <li><a href="{% url 'catalog:contact' %}">Contact us</a></li>
+      <li><a href="{% url 'catalog:faq' %}">FAQ</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

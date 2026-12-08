@@ -15,41 +15,41 @@
         </div>
         <div class="card-body">
           <div class="mb-3">
-            <label class="form-label fw-semibold">Recipient Full Name *</label>
+            <label class="form-label fw-semibold" for="{{ form.full_name.id_for_label }}">Recipient Full Name *</label>
             {{ form.full_name }}
             {% if form.full_name.errors %}<div class="text-danger small">{{ form.full_name.errors }}</div>{% endif %}
           </div>
 
           <div class="row mb-3">
             <div class="col-md-6">
-              <label class="form-label fw-semibold">Phone Number *</label>
+              <label class="form-label fw-semibold" for="{{ form.phone.id_for_label }}">Phone Number *</label>
               {{ form.phone }}
               <small class="text-muted">Used for delivery updates &amp; driver contact.</small>
               {% if form.phone.errors %}<div class="text-danger small">{{ form.phone.errors }}</div>{% endif %}
             </div>
             <div class="col-md-6">
-              <label class="form-label fw-semibold">District *</label>
+              <label class="form-label fw-semibold" for="{{ form.delivery_district.id_for_label }}">District *</label>
               {{ form.delivery_district }}
               {% if form.delivery_district.errors %}<div class="text-danger small">{{ form.delivery_district.errors }}</div>{% endif %}
             </div>
           </div>
 
           <div class="mb-3">
-            <label class="form-label fw-semibold">Delivery Address / Landmark *</label>
+            <label class="form-label fw-semibold" for="{{ form.delivery_address.id_for_label }}">Delivery Address / Landmark *</label>
             {{ form.delivery_address }}
             {% if form.delivery_address.errors %}<div class="text-danger small">{{ form.delivery_address.errors }}</div>{% endif %}
           </div>
 
           <div class="mb-3">
-            <label class="form-label fw-semibold">Delivery Zone (Uganda) *</label>
+            <label class="form-label fw-semibold" for="{{ form.delivery_zone.id_for_label }}">Delivery Zone (Uganda) *</label>
             {{ form.delivery_zone }}
             <small class="text-muted">Select zone to calculate shipping rate.</small>
             {% if form.delivery_zone.errors %}<div class="text-danger small">{{ form.delivery_zone.errors }}</div>{% endif %}
           </div>
 
           <div class="mb-3">
-            <label class="form-label fw-semibold">Fulfillment Method</label>
-            <div class="d-flex gap-4">
+            <p class="form-label fw-semibold mb-1" id="fulfillLabel">Fulfillment Method</p>
+            <div class="d-flex gap-4" role="radiogroup" aria-labelledby="fulfillLabel">
               {% for radio in form.fulfillment_method %}
               <div class="form-check">
                 {{ radio.tag }}
@@ -60,7 +60,7 @@
           </div>
 
           <div class="mb-3">
-            <label class="form-label fw-semibold">Delivery Notes (Optional)</label>
+            <label class="form-label fw-semibold" for="{{ form.notes.id_for_label }}">Delivery Notes (Optional)</label>
             {{ form.notes }}
           </div>
         </div>

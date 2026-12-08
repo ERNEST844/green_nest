@@ -58,6 +58,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'cart.context_processors.cart_processor',
                 'catalog.context_processors.site_info',
+                'catalog.context_processors.navigation',
             ],
         },
     },
@@ -138,6 +139,10 @@ SOCIAL_INSTAGRAM_URL = config('SOCIAL_INSTAGRAM_URL', default='')
 SOCIAL_X_URL = config('SOCIAL_X_URL', default='')
 # Optional: a YouTube embed link, e.g. https://www.youtube.com/embed/VIDEO_ID (shown on the home page)
 HOME_VIDEO_EMBED_URL = config('HOME_VIDEO_EMBED_URL', default='')
+
+# Serve uploaded product photos from Django itself when DEBUG is off (fine for a small single-server site;
+# set to False if your web server such as nginx already serves /media/).
+SERVE_MEDIA = config('SERVE_MEDIA', default=True, cast=bool)
 
 # Fake "successful" payments when a gateway can't be reached. Must stay False in production.
 ALLOW_PAYMENT_SIMULATION = config('ALLOW_PAYMENT_SIMULATION', default=False, cast=bool)

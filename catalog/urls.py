@@ -1,5 +1,5 @@
 from django.urls import path
-from . import views, static_pages
+from . import views, static_pages, seo
 
 app_name = 'catalog'
 
@@ -8,6 +8,9 @@ urlpatterns = [
     path('about/', static_pages.about_view, name='about'),
     path('contact/', static_pages.contact_view, name='contact'),
     path('faq/', static_pages.faq_view, name='faq'),
+    path('sitemap/', seo.sitemap_page, name='sitemap'),
+    path('sitemap.xml', seo.sitemap_xml, name='sitemap-xml'),
+    path('robots.txt', seo.robots_txt, name='robots'),
     path('products/', views.product_list_view, name='product-list'),
     path('category/<slug:slug>/', views.category_view, name='category-products'),
     path('products/<slug:slug>/', views.product_detail_view, name='product-detail'),

@@ -52,9 +52,15 @@
         </div>
       </div>
     </div>
-    <a href="{% url 'catalog:product-list' %}" class="btn btn-outline-success">
-      <i class="bi bi-arrow-left"></i> Continue Shopping
-    </a>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'catalog:product-list' %}" class="btn btn-outline-success">
+        <i class="bi bi-arrow-left"></i> Continue Shopping
+      </a>
+      <form method="post" action="{% url 'cart:cart-clear' %}" onsubmit="return confirm('Remove everything from your cart?');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-danger"><i class="bi bi-cart-x"></i> Empty cart</button>
+      </form>
+    </div>
   </div>
 
   <div class="col-lg-4">

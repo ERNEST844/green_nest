@@ -2,6 +2,10 @@
 {% load static %}
 {% block title %}{{ product.name }} — Green Nest{% endblock %}
 
+{% block meta_description %}{{ product.name }} from {{ product.seller.shop_name }}. {{ product.description|striptags|truncatechars:120 }}{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
 {% block content %}
 <nav aria-label="breadcrumb" class="mb-3">
   <ol class="breadcrumb">

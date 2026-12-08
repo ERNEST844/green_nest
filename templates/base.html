@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{% block meta_description %}Green Nest is Uganda's marketplace for plants, flowers, fruit trees, tree seedlings and seeds from verified local nurseries. Pay with MTN MoMo, Airtel Money or cash on delivery.{% endblock %}">
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:site_name" content="Green Nest">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
     <title>{% block title %}Green Nest 🌿{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +20,7 @@
     <link rel="stylesheet" href="/static/css/main.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <nav class="navbar navbar-expand-lg navbar-dark site-navbar">
         <div class="container">
             <a class="navbar-brand" href="/">
@@ -26,12 +32,12 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav site-nav-links me-auto">
-                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'catalog:product-list' %}">Shop</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'orders:order-list' %}">Orders</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'guides:list' %}">Care Guides</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'guides:calendar' %}">Planting Calendar</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'catalog:about' %}">About</a></li>
+                    <li class="nav-item"><a class="nav-link {% if active_nav == 'home' %}active{% endif %}" href="/" {% if active_nav == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+                    <li class="nav-item"><a class="nav-link {% if active_nav == 'shop' %}active{% endif %}" href="{% url 'catalog:product-list' %}" {% if active_nav == 'shop' %}aria-current="page"{% endif %}>Shop</a></li>
+                    <li class="nav-item"><a class="nav-link {% if active_nav == 'orders' %}active{% endif %}" href="{% url 'orders:order-list' %}" {% if active_nav == 'orders' %}aria-current="page"{% endif %}>Orders</a></li>
+                    <li class="nav-item"><a class="nav-link {% if active_nav == 'guides' %}active{% endif %}" href="{% url 'guides:list' %}" {% if active_nav == 'guides' %}aria-current="page"{% endif %}>Care Guides</a></li>
+                    <li class="nav-item"><a class="nav-link {% if active_nav == 'calendar' %}active{% endif %}" href="{% url 'guides:calendar' %}" {% if active_nav == 'calendar' %}aria-current="page"{% endif %}>Planting Calendar</a></li>
+                    <li class="nav-item"><a class="nav-link {% if active_nav == 'about' %}active{% endif %}" href="{% url 'catalog:about' %}" {% if active_nav == 'about' %}aria-current="page"{% endif %}>About</a></li>
                 </ul>
                 <ul class="navbar-nav site-nav-actions align-items-center">
                     <li class="nav-item">
@@ -84,14 +90,29 @@
         </div>
     </nav>
 
-    <div class="container mt-4">
+    <main id="main" class="container mt-4">
+        {% block breadcrumbs %}
+        {% if breadcrumbs %}
+        <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb site-breadcrumb">
+                {% for crumb in breadcrumbs %}
+                    {% if crumb.url %}
+                    <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.label }}</a></li>
+                    {% else %}
+                    <li class="breadcrumb-item active" aria-current="page">{{ crumb.label }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ol>
+        </nav>
+        {% endif %}
+        {% endblock %}
         {% if messages %}
             {% for message in messages %}
-                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                <div class="alert alert-{{ message.tags }}" role="status">{{ message }}</div>
             {% endfor %}
         {% endif %}
         {% block content %}{% endblock %}
-    </div>
+    </main>
 
     <footer class="site-footer mt-5 pt-5 pb-4">
         <div class="container">
@@ -124,6 +145,7 @@
                         <li><a href="{% url 'catalog:about' %}">About Us</a></li>
                         <li><a href="{% url 'catalog:contact' %}">Contact Us</a></li>
                         <li><a href="{% url 'catalog:faq' %}">FAQ</a></li>
+                        <li><a href="{% url 'catalog:sitemap' %}">Site Map</a></li>
                         <li><a href="{% url 'sellers:seller-register' %}">Sell on Green Nest</a></li>
                     </ul>
                 </div>
