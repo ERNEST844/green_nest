@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n allauth %}
+{% block title %}Continue with {{ provider.name }} — Green Nest{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-success text-white py-3 text-center">
+        <h1 class="h4 mb-0 fw-bold">
+          {% if process == "connect" %}Connect {{ provider.name }}{% else %}Sign in with {{ provider.name }}{% endif %}
+        </h1>
+      </div>
+      <div class="card-body p-4 text-center">
+        {% if process == "connect" %}
+        <p class="mb-0">You are about to connect your {{ provider.name }} account to Green Nest.</p>
+        {% else %}
+        <p class="mb-0">Continue to Green Nest using your {{ provider.name }} account.</p>
+        {% endif %}
+        {% if provider.id == "google" %}
+        <p class="text-muted small mt-2 mb-0"><i class="bi bi-google me-1" aria-hidden="true"></i>Google will securely confirm your account.</p>
+        {% endif %}
+
+        <div class="social-confirm-form mt-4">
+          {% element form method="post" no_visible_fields=True %}
+            {% slot actions %}
+              {% csrf_token %}
+              {% element button type="submit" %}
+                {% trans "Continue" %}
+              {% endelement %}
+            {% endslot %}
+          {% endelement %}
+        </div>
+      </div>
+      <div class="card-footer bg-light text-center py-3">
+        <a href="/" class="small text-success fw-bold text-decoration-none">Return to Green Nest</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
