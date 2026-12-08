@@ -71,7 +71,7 @@ def navigation(request):
         active = ''
 
     crumbs = []
-    if segments and not path.startswith(('/admin', '/static', '/media')):
+    if segments and not path.startswith(('/admin', '/static', '/media', '/accounts')):
         crumbs.append({'label': 'Home', 'url': '/'})
         built = ''
         for index, segment in enumerate(segments):
