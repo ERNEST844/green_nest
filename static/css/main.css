@@ -420,23 +420,6 @@ body {
     color: #fff;
 }
 /* ---- Accessibility and orientation ---------------------------------------- */
-.skip-link {
-    position: absolute;
-    left: 0.75rem;
-    top: -4rem;
-    z-index: 2000;
-    background: #1d4633;
-    color: #fff;
-    padding: 0.6rem 1rem;
-    border-radius: 0 0 0.5rem 0.5rem;
-    font-weight: 700;
-    text-decoration: none;
-}
-.skip-link:focus {
-    top: 0;
-    color: #fff;
-    outline: 3px solid #d5b66e;
-}
 :focus-visible {
     outline: 3px solid #f77f00;
     outline-offset: 2px;
