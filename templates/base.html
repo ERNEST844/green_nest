@@ -26,6 +26,27 @@
                 <img src="{% static 'images/logo.svg' %}" alt="" width="32" height="32">
                 <span>Green Nest</span>
             </a>
+            <ul class="navbar-nav mobile-nav-actions d-lg-none align-items-center ms-auto me-2">
+                <li class="nav-item">
+                    <a class="nav-link mobile-cart-link position-relative" href="{% url 'cart:cart-detail' %}" aria-label="Cart">
+                        <i class="bi bi-cart3" aria-hidden="true"></i>
+                        {% if cart|length > 0 %}
+                        <span class="nav-cart-count">{{ cart|length }}</span>
+                        {% endif %}
+                    </a>
+                </li>
+                {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link mobile-login-link" href="{% url 'accounts:profile' %}" aria-label="Profile">
+                        <i class="bi bi-person-circle" aria-hidden="true"></i>
+                    </a>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="mobile-login-link" href="/accounts/login/">Login</a>
+                </li>
+                {% endif %}
+            </ul>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -39,7 +60,7 @@
                     <li class="nav-item"><a class="nav-link {% if active_nav == 'about' %}active{% endif %}" href="{% url 'catalog:about' %}" {% if active_nav == 'about' %}aria-current="page"{% endif %}>About</a></li>
                 </ul>
                 <ul class="navbar-nav site-nav-actions align-items-center">
-                    <li class="nav-item">
+                    <li class="nav-item d-none d-lg-block">
                         <a class="nav-link nav-cart-link position-relative" href="{% url 'cart:cart-detail' %}">
                             <i class="bi bi-cart3" aria-hidden="true"></i><span>Cart</span>
                             {% if cart|length > 0 %}
@@ -81,8 +102,8 @@
                             </form>
                         </li>
                     {% else %}
-                        <li class="nav-item"><a class="nav-link" href="/accounts/login/">Login</a></li>
-                        <li class="nav-item"><a class="nav-register" href="{% url 'accounts:register' %}">Register</a></li>
+                        <li class="nav-item d-none d-lg-block"><a class="nav-link" href="/accounts/login/">Login</a></li>
+                        <li class="nav-item d-none d-lg-block"><a class="nav-register" href="{% url 'accounts:register' %}">Register</a></li>
                     {% endif %}
                 </ul>
             </div>

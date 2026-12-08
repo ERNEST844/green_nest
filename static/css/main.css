@@ -128,6 +128,36 @@ body {
     border: 0;
 }
 @media (max-width: 991.98px) {
+    .mobile-nav-actions {
+        flex-direction: row;
+        gap: 0.15rem;
+    }
+    .mobile-nav-actions .nav-item {
+        display: flex;
+        align-items: center;
+    }
+    .mobile-cart-link {
+        position: relative;
+        min-width: 2.35rem;
+        padding: 0.45rem 0.55rem !important;
+        text-align: center;
+    }
+    .mobile-cart-link i {
+        font-size: 1.15rem;
+    }
+    .mobile-login-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.35rem;
+        padding: 0.35rem 0.45rem;
+        color: var(--nav-ink);
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+    .mobile-login-link i {
+        font-size: 1.25rem;
+    }
     .site-navbar .navbar-collapse {
         padding-top: 0.5rem;
     }
