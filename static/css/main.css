@@ -130,7 +130,9 @@ body {
 @media (max-width: 991.98px) {
     .mobile-nav-actions {
         flex-direction: row;
-        gap: 0.15rem;
+        flex-wrap: nowrap;
+        gap: 0.55rem;
+        margin-left: auto;
     }
     .mobile-nav-actions .nav-item {
         display: flex;
@@ -138,8 +140,9 @@ body {
     }
     .mobile-cart-link {
         position: relative;
-        min-width: 2.35rem;
-        padding: 0.45rem 0.55rem !important;
+        width: 2.35rem;
+        height: 2.35rem;
+        padding: 0.45rem !important;
         text-align: center;
     }
     .mobile-cart-link i {
@@ -148,6 +151,8 @@ body {
     .mobile-login-link {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
+        width: 4rem;
         min-height: 2.35rem;
         padding: 0.35rem 0.45rem;
         color: var(--nav-ink);
