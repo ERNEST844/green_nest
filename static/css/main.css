@@ -230,6 +230,31 @@ body {
     background-color: #1b4332;
     border-color: #1b4332;
 }
+.btn-google-auth {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 1px solid #cfe0d3;
+    background: #fff;
+    color: #214b37;
+    font-weight: 700;
+    transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.btn-google-auth i {
+    color: #4285f4;
+    font-size: 1.1rem;
+}
+.btn-google-auth:hover,
+.btn-google-auth:focus-visible {
+    border-color: #2d6a4f;
+    background: #f2f7f3;
+    color: #1b4332;
+    box-shadow: 0 0 0 0.2rem rgba(45, 106, 79, 0.14);
+}
+.btn-google-auth:active {
+    background: #eaf5ee;
+}
 .card {
     transition: transform 0.2s;
 }
